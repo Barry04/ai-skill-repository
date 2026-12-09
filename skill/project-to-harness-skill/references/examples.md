@@ -49,6 +49,12 @@
 
 ---
 
+## 5. 已有治理规则的项目（DeepSonar）
+
+从 `AGENTS.md` 找到 `DESIGN.md` 和 `docs/architecture/README.md`。整理架构主题时，沿索引定位维护正文，已有的架构文档同步技能可直接登记为 `referenced`。预览给出新增导航链接的位置，保留已有协作规则。
+
+例如核对一条 PR 检查时，先从 `package.json` 找命令，再到 `.github/workflows/ci.yml` 查触发条件。这样可以验证“工作流会在什么条件下调用命令”。若要写“本次改动已经通过”，还须查该提交的实际运行结果。其他项目应从自己的入口找到对应文件和验收条件。
+
 ## 反例：不应出现的产出
 
 ```text
@@ -56,5 +62,5 @@ skills/order-controller/     ✗ 业务
 skills/user-crud/          ✗ 单 CRUD
 skills/kafka-topic/        ✗ 应 merge 到 skills/kafka/
 skills/kafka-consumer/     ✗
-AGENTS.md 含 200 行架构说明  ✗ 超 60 行且含详细知识
+新生成的索引 AGENTS.md 含 200 行架构说明  ✗ 超 60 行且含详细知识
 ```

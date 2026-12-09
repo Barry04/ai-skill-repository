@@ -1,6 +1,6 @@
 # 输出目录结构
 
-目标项目完整布局（按资格化结果裁剪 `skills/` 子目录）。
+新建目标项目的完整布局（按资格化结果裁剪 `skills/` 子目录）。
 
 ```text
 <project-root>/
@@ -42,10 +42,10 @@
 | Score Breakdown | R/E/X/S/B 分项 |
 | Merge From | 若合并，原候选名列表 |
 | Generated Time | ISO 日期 |
-| Status | `generated` / `convention-only` / `discarded` |
+| Status | `referenced`（沿用已有入口） / `merged`（合入已有 Skill） / `generated` / `convention-only` / `discarded` |
 | Verification State | `[已验证]` / `[推断]` |
 
-## AGENTS.md 约束（≤60 行）
+## 新建 AGENTS.md 约束（≤60 行）
 
 **允许**：项目简介、阅读顺序、Docs 表、Skills 表、Agent 入口一句。
 
