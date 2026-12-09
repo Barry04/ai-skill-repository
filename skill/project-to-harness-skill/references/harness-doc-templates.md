@@ -1,6 +1,6 @@
 # Harness 文档模板
 
-## AGENTS.md（≤60 行）
+## 新建 AGENTS.md（≤60 行）
 
 ```markdown
 # <项目名>
@@ -44,7 +44,13 @@
 
 ## knowledge-index.md / conventions.md / architecture.md / commands.md
 
-结构同前版；`conventions.md` 须包含 Phase 2.5 决策为 `convention-only` 的条目及评分明细。
+知识索引按实际资料填写，缺少的证据写“待核对”。
+
+| 主题 | 规范及出处 | 实现及版本 | 运行记录及验证范围 |
+|---|---|---|---|
+| PR 检查 | 仓库验收约定 | 对应版本的工作流、触发条件、命令 | 本次提交的检查链接和结果，或“未执行” |
+
+架构页链接各主题当前维护的正文，并注明历史文档的适用版本。命令页说明运行前提、实际调用入口和检查范围。`conventions.md` 保留评分为 6–11 的条目及其评分明细。
 
 ## skill-registry.md
 

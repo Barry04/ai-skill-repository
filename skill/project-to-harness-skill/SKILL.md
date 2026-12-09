@@ -43,7 +43,7 @@ description: >-
 | 5 | **禁止**改业务源码、`Controller`/`Service`/`Entity` 等应用代码 |
 | 6 | **禁止**改构建配置（`pom.xml`、`package.json`、`build.gradle*` 等） |
 | 7 | **禁止**改部署配置（`Dockerfile`、`docker-compose*`、K8s、CI 部署步骤） |
-| 8 | 只允许**新增** `AGENTS.md`、`docs/harness/**`、`skills/**` |
+| 8 | 生成项目工件时只写获批的 `AGENTS.md`、`docs/harness/**`、`skills/**`；已有内容按预览逐项合并或跳过，覆盖须明确选择 |
 
 ---
 
@@ -65,7 +65,9 @@ Phase 5  evolving-skill 衔接     → 提示后续沉淀到项目 skill/
 
 确认：项目根路径、场景（新/进行中/历史/开源）、范围（`docs-only` / `docs+skills`，默认后者）、`preview-only=true`。
 
-只读识别：项目类型、技术栈、成熟度（空仓库 / 活跃 / 陈旧）、是否已有 `AGENTS.md` / `skills/`。
+先辨明交付物。用户要“用本技能整理项目”时走下列生成阶段；用户要“根据项目更新本技能”时，将项目作为只读案例，在用户指定的技能库编辑已有的 `project-to-harness-skill` 和受影响的模板。后一种任务直接按技能库的维护规则工作，在提交前核对仓库、分支和文件范围。
+
+读取项目入口及其指向的权威文档，定位实际的 Skill 目录、架构索引、设计决策和验收入口。成熟项目先列出哪些内容已有维护位置，再预览缺口。已有入口含协作或权限规则时，建议跳过或仅追加索引；遇到符号链接，先确认其指向的正文。
 
 ---
 
@@ -83,13 +85,15 @@ docs/harness/commands.md
 docs/harness/conventions.md
 ```
 
-**AGENTS.md 只允许**：项目简介、阅读顺序、Docs 索引、Skills 索引、Agent 入口说明。**禁止**详细知识（细节进 `docs/harness/` 或 `skills/`）。
+**新建的 AGENTS.md 只允许**：项目简介、阅读顺序、Docs 索引、Skills 索引、Agent 入口说明。**禁止**详细知识（细节进 `docs/harness/` 或 `skills/`）。
 
 ---
 
 ### Phase 2 — Knowledge Discovery
 
-归纳知识条目 → 预览 `docs/harness/knowledge-index.md`。
+按主题记下“规范要求、当前实现、运行结果”及各自的证据。规范查现行设计或决策记录，实现查代码、schema 或工作流，运行结果查对应版本的测试记录。只有脚本定义时，可标注“[已验证] 命令存在，执行结果待核对”。发现代码与已采纳规范冲突时，保留两处来源并登记差异。
+
+把上述条目预览在 `docs/harness/knowledge-index.md`；架构与命令说明优先链接已有正文。涉及多个模块时，从本次改动追到受影响的契约、负责维护的文档和适用检查。
 
 **优先发现域**（见 `references/skill-candidate-rules.md`）：数据库/迁移、部署、运维、CI/CD、MQ、Redis、Kafka、达梦、Oracle 迁移、MyBatis、Spring 工程、排障、架构、工程约定、安全、代码组织。
 
@@ -111,7 +115,7 @@ docs/harness/conventions.md
 
 **总分 -5 ~ 20**：≥12 生成 Skill；6–11 写入 `conventions.md`；<6 丢弃。
 
-**Skill Merge Detection**（`references/skill-merge-rules.md`）：同知识域合并，避免 `kafka` / `kafka-topic` / `kafka-consumer` 碎片化。
+**Skill Merge Detection**（`references/skill-merge-rules.md`）：先按触发场景和使用者对照已有 Skill。已有入口完整覆盖时直接引用；有可复用的增量时预览合并位置。同知识域合并，避免 `kafka` / `kafka-topic` / `kafka-consumer` 碎片化。
 
 输出：**Skill Qualification Table** → 写入预览 `docs/harness/skill-registry.md`。
 
@@ -133,7 +137,7 @@ skills/project-specific/       # 无法并入标准域的项目特有工程知�
 
 ### Phase 4 — Skill Registry Update
 
-定稿 `docs/harness/skill-registry.md`（字段见 `references/output-layout.md`），更新 `AGENTS.md` Skills 索引（仍 ≤60 行）。
+定稿 `docs/harness/skill-registry.md`（字段见 `references/output-layout.md`），按获批的入口策略登记 Skills；跳过现有入口时由 registry 提供链接。
 
 ---
 
@@ -150,10 +154,11 @@ Harness 批量生成完成后，按 `references/evolving-skill-integration.md` �
 ## 质量自检
 
 - [ ] Preview → 用户确认 → 写入
-- [ ] `AGENTS.md` ≤ 60 行，无详细知识
+- [ ] 新建入口 ≤60 行；合并既有入口时保留原规则与链接
 - [ ] 业务 / 构建 / 部署配置未改
 - [ ] 资格化评分与 merge 已记录于 skill-registry
 - [ ] 禁止类知识仅出现在 conventions.md
+- [ ] 已有正文与 Skill 引用可达；每条“已通过”均有对应版本和范围的运行记录
 - [ ] 无敏感信息明文
 
 ---

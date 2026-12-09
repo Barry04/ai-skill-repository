@@ -73,8 +73,8 @@ flowchart TB
     BUILD[构建配置]
     DEPLOY[部署 CI/CD 配置]
   end
-  subgraph writable [可新增 确认后]
-    AGENTS[AGENTS.md ≤60行]
+  subgraph writable [按确认范围写入]
+    AGENTS[新建入口 ≤60行 / 既有入口按预览处理]
     HARNESS[docs/harness/**]
     SKILLS[skills/**]
   end
